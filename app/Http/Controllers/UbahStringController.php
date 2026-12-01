@@ -8,17 +8,7 @@ use Illuminate\Support\Str;
 
 class UbahStringController extends Controller
 {
-  /**
-   * Display a listing of the resource.
-   */
-  public function index()
-  {
-    // return response()->json([
-    //   'String jadi huruf besar: ' => 'sdf'
-    // ]);
-  }
-
-  public function store(Request $request)
+  public function soal1(Request $request)
   {
     $teks = $request->query('teks');
 
@@ -39,32 +29,39 @@ class UbahStringController extends Controller
     ]);
   }
 
-  public function show(UbahString $ubahString)
-  {
-    //
-  }
+ public function soal2(Request $request)
+{
+    $teks = strtolower(trim($request->query('teks', '')));
 
-  /**
-   * Show the form for editing the specified resource.
-   */
-  public function edit(UbahString $ubahString)
-  {
-    //
-  }
+    $kamus = [
+        'aku', 'kamu', 'dia', 'kami', 'kita', 'mereka', 'anak', 'orang', 'guru', 'murid', 'ibu', 'ayah', 'makan', 'minum', 'tidur', 'belajar', 'bermain', 'bekerja', 'membaca', 'menulis', 'sekolah', 'rumah', 'kantor', 'pasar', 'taman', 'bola', 'buku', 'meja', 'kursi', 'mobil', 'motor', 'pagi', 'siang', 'sore', 'malam', 'pergi', 'datang', 'pulang', 'di'
+    ];
 
-  /**
-   * Update the specified resource in storage.
-   */
-  public function update(Request $request, UbahString $ubahString)
-  {
-    //
-  }
+    $hasil = [];
 
-  /**
-   * Remove the specified resource from storage.
-   */
-  public function destroy(UbahString $ubahString)
-  {
-    //
-  }
+    while ($teks !== '') {
+        $ketemu = false;
+
+        for ($i = 7; $i >= 1; $i--) {
+            $potongan = substr($teks, 0, $i);
+
+            if (in_array($potongan, $kamus)) {
+                $hasil[] = $potongan;
+                $teks = substr($teks, $i);
+                $ketemu = true;
+                break;
+            }
+        }
+
+        if (!$ketemu) {
+            $hasil[] = $teks[0];
+            $teks = substr($teks, 1);
+        }
+    }
+
+    return response()->json([
+        'teks_asli' => $request->query('teks', ''),
+        'hasil'     => $hasil
+    ]);
+}
 }
