@@ -24,16 +24,18 @@ class UbahStringController extends Controller
 
     $teks1 = Str::upper($teks);
     $teks2 = Str::lower($teks);
-    $teks3 = Str::ucfirst($teks);
-    $teks4 = str_split($teks);
-    $teks5 = explode(' ', $teks);
+    $teks3 = strrev($teks);
+    $teks4 = Str::replaceMatches('/./u', '$0$0', $teks);
+    $teks5 = Str::ucfirst($teks);
+    $teks6 = str_split($teks);
 
     return response()->json([
       'huruf kecil ke besar: ' => $teks1,
       'huruf besar ke kecil: ' => $teks2,
-      'awal huruf jadi kapital: ' => $teks3,
-      'kalimat jadi perhuruf: ' => $teks4,
-      'kalimat menjadi perkata: ' => $teks5
+      'membalikkan kalimat: ' => $teks3,
+      'duplikat huruf: ' => $teks4,
+      'awal huruf jadi kapital: ' => $teks5,
+      'kalimat jadi perhuruf: ' => $teks6,
     ]);
   }
 
